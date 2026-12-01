@@ -1,0 +1,35 @@
+@if(isLoading()){
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+}@else if(isError()){
+  <div class=" alert alert-danger text-center" role="alert">
+    Error al cargar los agentes
+  </div>
+}@else{
+
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-xl-3 g-4">
+    @for(agent of agents(); track agent.uuid){
+      <div class="card h-100 shadow-sm bg-light">
+        <div class="p-3 text-center bg-dark bg-opacity-10 rounded-top">
+          <img [src]="agent.fullPortrait" [alt]="agent.displayName" class="img-fluid shadow-sm">
+        </div>
+        <div class="card-body d-flex flex-column">
+          <div class="mb-2">
+            <span class="badge bg-secondary me-1">{{agent.developerName}}</span>
+          </div>
+          <h5 class="card-title fs-6 fw-bold text-truncate" [title]="agent.displayName">{{ agent.displayName}}</h5>
+        </div>
+        <a class="btn btn-primary btn-sm mt-auto w-100 fw-semibold" [routerLink]="['/valorant-detail',agent.uuid]">
+          Details
+        </a>
+      </div>
+    }@empty{
+      <div class="col-12 text-center py-5">
+        <p class="text-muted fs-5">There are no cards</p>
+      </div>
+    }
+
+  </div>
+}

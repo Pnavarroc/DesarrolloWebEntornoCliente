@@ -15,6 +15,9 @@ import { Teoria11 } from './components/clase/teoria11/teoria11';
 import { Teoria12 } from './components/clase/teoria12/teoria12';
 import { ProductDetailComponent } from './components/web/product-detail-component/product-detail-component';
 import { Teoria15 } from './components/clase/teoria15/teoria15';
+import { Teoria18 } from './components/clase/teoria18/teoria18';
+import { Teoria19 } from './components/clase/teoria19/teoria19';
+import { NewsletterComponent } from './components/web/newsletter-component/newsletter-component';
 
 export const routes: Routes = [
   {
@@ -41,6 +44,14 @@ export const routes: Routes = [
   {
     path: 'teoria15',
     component: Teoria15,
+  },
+  {
+    path: 'teoria18',
+    component: Teoria18,
+  },
+  {
+    path: 'teoria19',
+    component: Teoria19,
   },
   {
     path: 'catalog',
@@ -89,5 +100,9 @@ export const routes: Routes = [
   {
     path: 'product-detail',
     component: ProductDetailComponent,
+  },
+  {
+    path: 'newsletter',
+    component: NewsletterComponent,
   },
 ];
