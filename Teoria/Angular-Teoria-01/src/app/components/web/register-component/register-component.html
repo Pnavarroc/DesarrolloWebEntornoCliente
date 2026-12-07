@@ -1,0 +1,192 @@
+<div class=" container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+          <h2 class="h4 mb-0">📃 Registro del usuario</h2>
+        </div>
+        <div class="card-body py-4">
+          <form (submit)="onSubmit($event)">
+            <h3 class="h5 fw-bold text-primary mb-3">
+              Datos del Usuario
+            </h3>
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Nombre completo</label>
+              <input
+                id="fullName"
+                [formField]="registerForm.fullname"
+                [class.is-invalid]="registerForm.fullname().touched() && registerForm.fullname().invalid()"
+                [class.is-valid]="registerForm.fullname().touched() && registerForm.fullname().valid()"
+                placeholder="Nombre Apellido Apellido"
+                class="form-control" type="text">
+              @if(registerForm.fullname().touched() && registerForm.fullname().invalid()){
+                <div class="text-danger small mt-1">
+                  @for(error of registerForm.fullname().errors(); track error.kind){
+                    <div>{{error.message}}</div>
+                  }
+                </div>
+              }
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                id="email"
+                [formField]="registerForm.email"
+                [class.is-invalid]="registerForm.email().touched() && registerForm.email().invalid()"
+                [class.is-valid]="registerForm.email().touched() && registerForm.email().valid()"
+                placeholder="a@a.com"
+                class="form-control" type="email">
+              @if(registerForm.email().touched() && registerForm.email().invalid()){
+                <div class="text-danger small mt-1">
+                  @for(error of registerForm.email().errors(); track error.kind){
+                    <div>{{error.message}}</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="password" class="form-label">Password</label>
+                <input
+                  id="password"
+                  [formField]="registerForm.password"
+                  [class.is-invalid]="registerForm.password().touched() && registerForm.password().invalid()"
+                  [class.is-valid]="registerForm.password().touched() && registerForm.password().valid()"
+                  class="form-control" type="password">
+                @if(registerForm.password().touched() && registerForm.password().invalid()){
+                  <div class="text-danger small mt-1">
+                    @for(error of registerForm.password().errors(); track error.kind){
+                      <div>{{error.message}}</div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label for="confirmPassword" class="form-label">Confirmar password</label>
+                <input
+                  id="confirmPassword"
+                  [formField]="registerForm.confirmPassword"
+                  [class.is-invalid]="registerForm.confirmPassword().touched() && registerForm.confirmPassword().invalid()"
+                  [class.is-valid]="registerForm.confirmPassword().touched() && registerForm.confirmPassword().valid()"
+                  class="form-control" type="password">
+                @if(registerForm.confirmPassword().touched() && registerForm.confirmPassword().invalid()){
+                  <div class="text-danger small mt-1">
+                    @for(error of registerForm.confirmPassword().errors(); track error.kind){
+                      <div>{{error.message}}</div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            @if(passwordsMatch()){
+              <div class="alert alert-success py-2 small mb-4" role="status">
+                Las contraseñas coinciden
+              </div>
+            }@else if(showPasswordMismatchAlert()){
+              <div class="alert alert-warning py-2 small mb-4" role="alert">
+                Las contraseñas no coinciden
+              </div>
+            }
+
+
+            <hr class="my-4">
+            <h3 class="h5 fw-bold text-primary mb-3">Dirección de envío</h3>
+
+            <div class="mb-3">
+              <label for="street" class="form-label">Calle, número y puerta</label>
+              <input
+                id="street"
+                [formField]="registerForm.address.street"
+                [class.is-invalid]="registerForm.address.street().touched() && registerForm.address.street().invalid()"
+                [class.is-valid]="registerForm.address.street().touched() && registerForm.address.street().valid()"
+                placeholder="C/Los gallos, 15 34"
+                class="form-control" type="text">
+              @if(registerForm.address.street().touched() && registerForm.address.street().invalid()){
+                <div class="text-danger small mt-1">
+                  @for(error of registerForm.address.street().errors(); track error.kind){
+                    <div>{{error.message}}</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-5">
+                <label for="city" class="form-label">Ciudad</label>
+                <input
+                  id="city"
+                  [formField]="registerForm.address.city"
+                  [class.is-invalid]="registerForm.address.city().touched() && registerForm.address.city().invalid()"
+                  [class.is-valid]="registerForm.address.city().touched() && registerForm.address.city().valid()"
+                  placeholder="Teruel"
+                  class="form-control" type="text">
+                @if(registerForm.address.city().touched() && registerForm.address.city().invalid()){
+                  <div class="text-danger small mt-1">
+                    @for(error of registerForm.address.city().errors(); track error.kind){
+                      <div>{{error.message}}</div>
+                    }
+                  </div>
+                }
+              </div>
+              <div class="col-md-3">
+                <label for="postalCode" class="form-label">Código postal</label>
+                <input
+                  id="postalCode"
+                  [formField]="registerForm.address.postalCode"
+                  [class.is-invalid]="registerForm.address.postalCode().touched() && registerForm.address.postalCode().invalid()"
+                  [class.is-valid]="registerForm.address.postalCode().touched() && registerForm.address.postalCode().valid()"
+                  placeholder="44002"
+                  class="form-control" type="text">
+                @if(registerForm.address.postalCode().touched() && registerForm.address.postalCode().invalid()){
+                  <div class="text-danger small mt-1">
+                    @for(error of registerForm.address.postalCode().errors(); track error.kind){
+                      <div>{{error.message}}</div>
+                    }
+                  </div>
+                }
+              </div>
+              <div class="col-md-4">
+                <label for="country" class="form-label">País</label>
+                <input
+                  id="country"
+                  [formField]="registerForm.address.country"
+                  [class.is-invalid]="registerForm.address.country().touched() && registerForm.address.country().invalid()"
+                  [class.is-valid]="registerForm.address.country().touched() && registerForm.address.country().valid()"
+                  placeholder="España"
+                  class="form-control" type="text">
+                @if(registerForm.address.country().touched() && registerForm.address.country().invalid()){
+                  <div class="text-danger small mt-1">
+                    @for(error of registerForm.address.country().errors(); track error.kind){
+                      <div>{{error.message}}</div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <label for="acceptTerms" class="form-label">Acepto los términos y condiciones de registro de SolvamShop.</label>
+              <input type="checkbox"
+                id="acceptTerms"
+                class="form-check-input"
+                [formField]="registerForm.acceptTerms"
+                >
+              @if(registerForm.acceptTerms().touched() && registerForm.acceptTerms().invalid()){
+                <div class="text-danger small mt-1">
+                  @for(error of registerForm.acceptTerms().errors(); track error.kind){
+                    <div>{{error.message}}</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <button class="btn btn-primary w-100 py-2 fw-bold" [disabled]="!canSubmit()" type="submit">Registrarse</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

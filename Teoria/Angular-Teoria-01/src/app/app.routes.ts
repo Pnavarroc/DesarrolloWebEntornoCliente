@@ -18,6 +18,7 @@ import { Teoria15 } from './components/clase/teoria15/teoria15';
 import { Teoria18 } from './components/clase/teoria18/teoria18';
 import { Teoria19 } from './components/clase/teoria19/teoria19';
 import { NewsletterComponent } from './components/web/newsletter-component/newsletter-component';
+import { RegisterComponent } from './components/web/register-component/register-component';
 
 export const routes: Routes = [
   {
@@ -104,5 +105,9 @@ export const routes: Routes = [
   {
     path: 'newsletter',
     component: NewsletterComponent,
+  },
+  {
+    path: 'register-user',
+    component: RegisterComponent,
   },
 ];
